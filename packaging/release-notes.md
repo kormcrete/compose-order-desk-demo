@@ -1,7 +1,6 @@
-Order Desk in Compose Multiplatform, the demo of the [Lagoon theme](https://github.com/kormcrete/lagoon-theme) for
-Compose, ready to run. The same app as a plain Swing application:
-[swing-order-desk-demo](https://github.com/kormcrete/swing-order-desk-demo). The Mac, Windows and Linux downloads include
-their own Java; the Java zip runs on your own Java 17 or newer, on any computer.
+Order Desk in Compose Multiplatform, the demo of the Lagoon theme for Compose, ready to run. The same app as a plain
+Swing application: [swing-order-desk-demo](https://github.com/kormcrete/swing-order-desk-demo). The Mac, Windows and
+Linux downloads include their own Java; the Java zip runs on your own Java 17 or newer, on any computer.
 
 | Your computer | Download |
 |---|---|

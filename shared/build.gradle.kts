@@ -23,7 +23,7 @@ kotlin {
             implementation(compose.foundation)
             implementation(compose.ui)
             implementation(compose.material3)
-            implementation(libs.lagoon.compose)
+            implementation(project(":lagoon-compose"))
         }
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)

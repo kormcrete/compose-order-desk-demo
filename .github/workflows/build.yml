@@ -5,10 +5,6 @@ on:
     branches: ['**']
   pull_request:
   workflow_dispatch:
-    inputs:
-      lagoon-ref:
-        description: Branch of the Lagoon theme to build against
-        default: main
 
 # A newer push to the same branch cancels this branch's older runs.
 concurrency:
@@ -18,10 +14,6 @@ concurrency:
 permissions:
   # write: the Linux job publishes the rendered screens to the `screenshots` branch.
   contents: write
-
-env:
-  # lagoon-compose is built from source, next to this repository, until it is published.
-  LAGOON_REF: ${{ inputs.lagoon-ref || 'main' }}
 
 jobs:
   build:
@@ -33,7 +25,7 @@ jobs:
         include:
           - name: Linux · Android, desktop
             os: ubuntu-latest
-            tasks: ':shared:jvmTest :desktopApp:test :androidApp:assembleRelease :desktopApp:createReleaseDistributable -Pscreenshots=../screenshots'
+            tasks: ':lagoon-compose:jvmTest :shared:jvmTest :desktopApp:test :androidApp:assembleRelease :desktopApp:createReleaseDistributable -Pscreenshots=../screenshots'
           - name: macOS · iOS, desktop
             os: macos-latest
             tasks: ':shared:iosSimulatorArm64Test :shared:linkReleaseFrameworkIosArm64 :desktopApp:createReleaseDistributable'
@@ -48,11 +40,6 @@ jobs:
       - uses: actions/checkout@v7
         with:
           path: compose-order-desk-demo
-      - uses: actions/checkout@v7
-        with:
-          repository: kormcrete/lagoon-theme
-          ref: ${{ env.LAGOON_REF }}
-          path: lagoon-theme
       # 17 builds; 25 is the runtime the desktop app ships with (JAVA_HOME_25_*).
       - uses: actions/setup-java@v6
         with:

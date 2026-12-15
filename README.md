@@ -6,9 +6,9 @@
 
 Order Desk, a small order entry app where a shop employee takes an order for a customer, written once in
 [Compose Multiplatform](https://www.jetbrains.com/compose-multiplatform/) and running on Android, iPhone and iPad,
-macOS, Windows and Linux. It is the demo of the [Lagoon theme](https://github.com/kormcrete/lagoon-theme)
-for Compose: the same colours, type and shapes on every platform, with sizes that follow the platform, touch on
-phones and denser on desktop.
+macOS, Windows and Linux. It is the demo of the Lagoon theme for Compose, whose source is in
+[`lagoon-compose`](lagoon-compose): the same colours, type and shapes on every platform, with sizes that follow the
+platform, touch on phones and denser on desktop.
 
 It has the parts real business apps have:
 
@@ -87,10 +87,7 @@ controls and 14 px text on desktop.
 
 ## Run it
 
-Clone this repository and the Lagoon theme side by side; Gradle builds the theme from source until it is published:
-
 ```bash
-git clone https://github.com/kormcrete/lagoon-theme.git
 git clone https://github.com/kormcrete/compose-order-desk-demo.git
 cd compose-order-desk-demo
 ```
@@ -141,7 +138,7 @@ Gradle has to run on a JDK of the computer's own architecture: it picks Skia's n
 ## Build and test
 
 ```bash
-./gradlew :shared:jvmTest                         # the model's tests, on the JVM
+./gradlew :shared:jvmTest :lagoon-compose:jvmTest # the tests, on the JVM
 ./gradlew :shared:iosSimulatorArm64Test           # the same tests on iOS (on a Mac)
 ./gradlew :shared:jvmTest -Pscreenshots=../shots  # also renders the main screens headless into shots/
 ```
@@ -154,6 +151,7 @@ layouts.
 
 | Module | |
 |---|---|
+| `lagoon-compose` | The Lagoon theme for Compose: colours, sizes, type, icons and components |
 | `shared` | The model (`model`: orders, catalog, cart, pricing, checkout rules; plain Kotlin, with tests) and the UI (`ui`), common to all platforms |
 | `androidApp` | The Android app: one activity showing `App()` |
 | `iosApp` | The iOS app: a SwiftUI shell around `MainViewController()`, as an XcodeGen project |
@@ -205,5 +203,5 @@ cache. On a Mac with Apple Silicon, from the `.dmg`, installed:
 
 ## License
 
-Apache License 2.0. The Lagoon theme bundles the Inter font under the SIL Open Font License. What the downloads contain
-is listed in [NOTICE](NOTICE).
+Apache License 2.0. The Lagoon theme bundles the Inter font under the
+[SIL Open Font License](packaging/legal/INTER-OFL.txt). What the downloads contain is listed in [NOTICE](NOTICE).

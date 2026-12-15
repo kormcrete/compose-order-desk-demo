@@ -44,11 +44,6 @@ jobs:
       - uses: actions/checkout@v7
         with:
           path: compose-order-desk-demo
-      - name: Check out the Lagoon theme
-        uses: actions/checkout@v7
-        with:
-          repository: kormcrete/lagoon-theme
-          path: lagoon-theme
       # 17 builds; 25 is the runtime the app ships with (JAVA_HOME_25_*).
       - uses: actions/setup-java@v6
         with:

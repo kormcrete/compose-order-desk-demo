@@ -6,10 +6,6 @@ on:
   push:
     branches: [main, first-version]
   workflow_dispatch:
-    inputs:
-      lagoon-ref:
-        description: Branch of the Lagoon theme to build against
-        default: main
 
 # A newer push to the same branch cancels this branch's older runs.
 concurrency:
@@ -20,7 +16,6 @@ permissions:
   contents: read
 
 env:
-  LAGOON_REF: ${{ inputs.lagoon-ref || 'main' }}
   SCENES: orders new-order
 
 jobs:
@@ -39,11 +34,6 @@ jobs:
       - uses: actions/checkout@v7
         with:
           path: compose-order-desk-demo
-      - uses: actions/checkout@v7
-        with:
-          repository: kormcrete/lagoon-theme
-          ref: ${{ env.LAGOON_REF }}
-          path: lagoon-theme
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -96,11 +86,6 @@ jobs:
       - uses: actions/checkout@v7
         with:
           path: compose-order-desk-demo
-      - uses: actions/checkout@v7
-        with:
-          repository: kormcrete/lagoon-theme
-          ref: ${{ env.LAGOON_REF }}
-          path: lagoon-theme
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -139,11 +124,6 @@ jobs:
       - uses: actions/checkout@v7
         with:
           path: compose-order-desk-demo
-      - uses: actions/checkout@v7
-        with:
-          repository: kormcrete/lagoon-theme
-          ref: ${{ env.LAGOON_REF }}
-          path: lagoon-theme
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
