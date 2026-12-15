@@ -110,8 +110,9 @@ compose.desktop {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             // Next to the Swing app, which is "Kormcrete Order Desk" with the same icon.
             packageName = "Kormcrete Order Desk Compose"
-            // The release workflow passes the tag's version. On macOS the first number cannot be 0.
-            packageVersion = providers.gradleProperty("orderdesk.version").getOrElse("1.0.0")
+            // The release workflow passes the tag's version.
+            val appVersion = providers.gradleProperty("orderdesk.version").getOrElse("0.1.0")
+            packageVersion = appVersion
             description = "Order Desk, a demo of the Lagoon theme for Compose Multiplatform"
             vendor = "Kormcrete"
             // A trimmed runtime: only the JDK modules the app uses.
@@ -119,6 +120,8 @@ compose.desktop {
             macOS {
                 // Not the Swing app's: macOS would take the two for one app.
                 bundleID = "io.github.kormcrete.orderdesk.compose"
+                // jpackage refuses a Mac version that starts with 0: train-and-package.sh puts the real one in the app.
+                if (appVersion.startsWith("0.")) packageVersion = "1.0.0"
                 iconFile.set(rootProject.file("packaging/icons/kormcrete-order-desk.icns"))
             }
             windows {

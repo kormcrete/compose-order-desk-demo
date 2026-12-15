@@ -15,7 +15,7 @@ set -euo pipefail
 
 jdk=$1
 out=$2
-version=${3:-1.0.0}
+version=${3:-0.1.0}
 mkdir -p "$out"
 out=$(cd "$out" && pwd)
 root=$PWD
@@ -118,6 +118,10 @@ case "$(uname -s)" in
     rm -rf "$install"
     cp -a "$image" "$install"
     train
+    # The version the app shows; jpackage could not take one that starts with 0.
+    for key in CFBundleShortVersionString CFBundleVersion; do
+      /usr/libexec/PlistBuddy -c "Set :$key $version" "$install/Contents/Info.plist"
+    done
     # Adding the cache broke the signature: without a valid one macOS reports the download as damaged.
     codesign --force --deep --sign - "$install"
     codesign --verify --deep --strict "$install"

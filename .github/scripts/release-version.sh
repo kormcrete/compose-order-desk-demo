@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Prints VERSION=<x.y.z> for the release workflow: from a vX.Y.Z tag, else 1.0.0 (a pull request or a manual run; a
-# macOS app's version cannot start with 0).
+# Prints VERSION=<x.y.z> for the release workflow: from a vX.Y.Z tag, else 0.0.0 (a pull request or a manual run).
 set -euo pipefail
 if [ "${GITHUB_REF_TYPE:-}" = tag ]; then
   VERSION="${GITHUB_REF_NAME#v}"
@@ -9,6 +8,6 @@ if [ "${GITHUB_REF_TYPE:-}" = tag ]; then
     exit 1
   fi
 else
-  VERSION=1.0.0
+  VERSION=0.0.0
 fi
 echo "VERSION=$VERSION"
